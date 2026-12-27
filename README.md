@@ -1,11 +1,11 @@
-# Hungry BOT slop 2.2.0
+# Hungry BOT slop 2.2.1
 
 Плагин для русских текстов, дизайна, изображений и анимации. [Карта задач](workflows/core.md) связывает четыре навыка и определяет, как проверять общий результат.
 
 - [Тексты](skills/russian-writing/SKILL.md)
 - [Дизайн и верстка](skills/design-layout/SKILL.md)
 - [Изображения](skills/visual-images/SKILL.md)
-- [Motion Studio Pro](skills/motion-studio-pro/SKILL.md)
+- [Motion Studio Pro](skills/motion-studio-pro/SKILL.md) — [DesignBookmark Motion](skills/motion-studio-pro/references/designbookmark-motion.md)
 
 [Выбор визуального языка](references/style-direction.md) помогает подобрать стиль и сочетать подходы. Тег v2.2.0 соответствует исходному пакету из ChatGPT.
 

@@ -19,7 +19,7 @@ Create motion that communicates state, hierarchy, cause and effect. Use the exis
 
 - **Real UI:** read [interactive motion](references/interactive-motion.md) and [visual craft](references/visual-craft.md). Choose semantic controls and spring responses appropriate to manipulation and feedback; support pointer, keyboard, touch, and reduced motion.
 - **Product demo / filmed UI / HTML-to-video:** read [deterministic production](references/deterministic-production.md) and [visual craft](references/visual-craft.md). Start with a concrete user journey, not floating cards. Use a pure time function with a render hook; avoid accumulating frame deltas.
-- **Choosing an interaction:** consult [pattern catalog](references/pattern-catalog.md). For analytics, animate actual data with a stable axis and units.
+- **Choosing an interaction:** consult [pattern catalog](references/pattern-catalog.md). For component-level interaction references and motion states, open [DesignBookmark Motion index](references/designbookmark-motion.md) only when useful and pick 1–2 patterns for the actual task. Use its license-safe guidance and original implementation; do not copy the library into a plugin. For analytics, animate actual data with a stable axis and units.
 - **D3 renderer compatibility or upstream examples:** read [sources](references/sources.md). The paid desktop app is optional; do not buy it or install unrelated tools.
 
 ## Workflow

@@ -12,3 +12,8 @@ Publicly readable comparison sources:
 - https://d3motion.pro/resources — author-hosted source gallery. Check the license and attribution for each actual asset before using it.
 
 No clear redistribution license for the mirrored source was verified. This package is an independent synthesis and original runtime, tests and demo; it is not an official release, a paid app, or a copy of the original ZIPs or Reward UI HTML. Preserve the attribution when referring to the inspiration. The official renderer is optional; compatible deterministic capture may also use Chromium and an encoder.
+
+## DesignBookmark Motion
+
+- https://designbookmark.com/motion — verified public component catalog; use [our reference index](designbookmark-motion.md) to choose a purpose-built interaction.
+- https://designbookmark.com/pricing and https://designbookmark.com/terms — own-project use is distinct from redistribution. No third-party component files, prompts, or PRO source are bundled. Verify current terms before importing original code into a specific project.
