@@ -17,3 +17,7 @@ No clear redistribution license for the mirrored source was verified. This packa
 
 - https://designbookmark.com/motion — verified public component catalog; use [our reference index](designbookmark-motion.md) to choose a purpose-built interaction.
 - https://designbookmark.com/pricing and https://designbookmark.com/terms — own-project use is distinct from redistribution. No third-party component files, prompts, or PRO source are bundled. Verify current terms before importing original code into a specific project.
+
+## 14 профильных motion-репозиториев
+
+См. [карту движков с прямыми первоисточниками](motion-engines.md). Это оригинальные инструкции выбора и проверки; исходники сторонних библиотек и ассеты не включены. Условия лицензии проверяются для выбранного проекта и версии перед установкой.
