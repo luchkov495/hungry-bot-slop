@@ -1,9 +1,9 @@
-# Hungry BOT slop 2.2.1
+# Hungry BOT slop 2.2.2
 
 Плагин для русских текстов, дизайна, изображений и анимации. [Карта задач](workflows/core.md) связывает четыре навыка и определяет, как проверять общий результат.
 
 - [Тексты](skills/russian-writing/SKILL.md)
-- [Дизайн и верстка](skills/design-layout/SKILL.md)
+- [Дизайн и верстка](skills/design-layout/SKILL.md) — [референсы презентаций Deck.Gallery](skills/design-layout/references/deck-gallery.md)
 - [Изображения](skills/visual-images/SKILL.md)
 - [Motion Studio Pro](skills/motion-studio-pro/SKILL.md) — [DesignBookmark Motion](skills/motion-studio-pro/references/designbookmark-motion.md)
 
