@@ -1,0 +1,2 @@
+# Only for package validation; skills do not require a Python runtime.
+PyYAML>=6.0,<7

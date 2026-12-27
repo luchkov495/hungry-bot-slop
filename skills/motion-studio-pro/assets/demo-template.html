@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Motion Studio Pro — sample</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#ebece8;color:#161a1b;font:16px system-ui,sans-serif;display:grid;min-height:100vh;place-items:center}
+#stage{width:960px;height:540px;position:relative;overflow:hidden;background:#f7f7f3;transform-origin:center;display:grid;grid-template-columns:1fr 1fr;padding:56px;gap:46px}
+.copy{display:flex;flex-direction:column;justify-content:space-between}.eyebrow,.micro{font-size:12px;letter-spacing:.11em;text-transform:uppercase;color:#626861;font-weight:650}h1{font-size:58px;letter-spacing:-.065em;line-height:1.02;margin:16px 0 12px;font-weight:680}.sub{font-size:17px;line-height:1.45;color:#555f59;max-width:350px}.note{font-size:13px;color:#626861;max-width:310px}
+.panel{position:relative;background:#fff;border:1px solid #daddd6;border-radius:24px;padding:24px;align-self:center;box-shadow:0 17px 39px #202a2110}.panel h2{font-size:18px;margin:0 0 4px;letter-spacing:-.02em}.label{color:#69736b;font-size:13px}.metric{font-size:48px;font-weight:650;letter-spacing:-.06em;font-variant-numeric:tabular-nums;margin-top:12px}.compare{color:#146f4b;font-size:14px;font-weight:650}
+.chart{height:136px;margin:16px 0 20px;display:flex;align-items:end;gap:12px;border-bottom:1px solid #e4e7e0;padding:0 2px}.col{flex:1;min-width:0;background:#d7e8db;border-radius:6px 6px 0 0;height:12px;transform-origin:bottom;}.col.strong{background:#176744}
+button{width:100%;height:48px;position:relative;border:0;border-radius:13px;background:#176744;color:white;font-size:15px;font-weight:650;cursor:pointer;overflow:hidden}button:focus-visible{outline:3px solid #efb737;outline-offset:4px}.state{position:absolute;inset:0;display:grid;place-items:center}
+#cursor{position:absolute;width:23px;height:30px;z-index:4;pointer-events:none;filter:drop-shadow(0 2px 2px #0003);transform-origin:5px 5px}.toggle{position:fixed;bottom:8px;left:8px;width:auto;background:#fff;color:#176744;border:1px solid #ccc;padding:0 14px;height:38px;z-index:5}body.capture .toggle{display:none}
+@media (prefers-reduced-motion:reduce){#cursor{display:none}}
+</style></head><body><main id="stage"><section class="copy"><div><div class="eyebrow">Motion study · 01</div><h1>Make the<br>change visible.</h1><div class="sub">One clear action. A measurable result. Motion that explains what's happening.</div></div><div class="note">Illustrative analytics UI, not actual business performance.</div></section><section class="panel" aria-label="Sample analytics"><h2>Qualified inquiries</h2><div class="label">Example week · sample data</div><div class="metric" id="metric">1,250</div><div class="compare" id="comparison">Previous period</div><div class="chart" id="chart" role="img" aria-label="Illustrative weekly bars"></div><button id="action" aria-label="Update sample data"><span class="state" id="before">Update sample</span><span class="state" id="after" style="opacity:0">Updated ✓</span></button></section><svg id="cursor" viewBox="0 0 23 30" aria-hidden="true"><path d="M3 2L20 16L12 17L15 25L10 28L7 20L3 24Z" fill="#141817" stroke="#fff" stroke-width="1.9"/></svg></main><button class="toggle" id="mode">Interactive preview</button>
+<script>/*__MOTION_CORE__*/</script>
+<script>
+const M=MotionStudio, stage=document.querySelector('#stage'), metric=document.querySelector('#metric'), comparison=document.querySelector('#comparison'), bars=document.querySelector('#chart'), action=document.querySelector('#action'), cursor=document.querySelector('#cursor'), before=document.querySelector('#before'), after=document.querySelector('#after'), mode=document.querySelector('#mode');
+const data0=[33,46,38,52,43,60,65],data1=[43,54,61,58,74,80,92];
+data0.forEach((_,i)=>{const b=document.createElement('div');b.className='col'+(i===6?' strong':'');bars.append(b)});
+function fit(){stage.style.zoom=Math.min(1, window.innerWidth/960, window.innerHeight/540);} window.addEventListener('resize',fit);fit();
+const fmt=new Intl.NumberFormat('en-US');let interactive=false,raf=0,red=matchMedia('(prefers-reduced-motion: reduce)');
+function screen(p,press){p=M.clamp(p);metric.textContent=fmt.format(Math.round(M.mix(1250,1625,p)));comparison.textContent=p<.01?'Previous period': '+'+Math.round(30*p)+'% vs. previous period';Array.from(bars.children).forEach((b,i)=>b.style.height=M.mix(data0[i],data1[i],p)+'%');before.style.opacity=1-p;after.style.opacity=p;before.style.transform='translateY('+(-7*p)+'px)';after.style.transform='translateY('+(7*(1-p))+'px)';action.style.transform='scale('+(1-.035*press)+')';}
+function draw(t){
+  if(window.__D3_EXPORTING__)document.body.classList.add('capture');
+  const p=M.segment(t,2.5,4.3,M.ease.quint),press=M.timeline(t,[[0,0],[2.1,0],[2.23,1],[2.46,0],[6,0]]);
+  screen(p,press);cursor.style.opacity=M.segment(t,.2,.6)*(1-M.segment(t,4.6,5.2));
+  const x=M.timeline(t,[[0,450],[.5,450],[1.95,706],[2.7,706],[4.7,770],[6,770]],M.ease.quint);
+  const y=M.timeline(t,[[0,430],[.5,430],[1.95,427],[2.7,427],[4.7,452],[6,452]],M.ease.quint);
+  cursor.style.transform='translate('+x+'px,'+y+'px) scale('+(1-.08*press)+')';
+  return false;
+}
+const controller=M.register({duration:6,fps:60,width:960,height:540,draw});
+const spring=M.createSpring(0,'panel',red.matches);let last=0;
+function stopInteractive(){cancelAnimationFrame(raf);raf=0;}
+function step(now){let dt=Math.min(.05,last?(now-last)/1000:0);last=now;screen(spring.step(dt),0);if(!spring.settled())raf=requestAnimationFrame(step);else{screen(spring.snap(),0);raf=0;}}
+mode.addEventListener('click',()=>{interactive=!interactive;controller.stop();stopInteractive();if(interactive){cursor.style.opacity=0;spring.set(0).snap();screen(0,0);mode.textContent='Play demo';}else{mode.textContent='Interactive preview';if(red.matches)draw(6);else controller.play();}});
+action.addEventListener('click',()=>{if(!interactive)return;spring.set(spring.target===0?1:0);if(red.matches){screen(spring.snap(),0);return;}if(!raf){last=0;raf=requestAnimationFrame(step);}});
+red.addEventListener('change',e=>{spring.reduce(e.matches);if(e.matches){controller.stop();stopInteractive();if(interactive)screen(spring.snap(),0);else draw(6);}else if(!interactive)controller.play()});
+if(red.matches)draw(6);else controller.play();
+</script></body></html>

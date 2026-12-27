@@ -1,0 +1,4 @@
+.hb-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 12px;margin-inline:20px}
+.hb-grid>*{min-width:0;grid-column:1/-1;overflow-wrap:anywhere}
+.hb-num{font-variant-numeric:tabular-nums;text-align:right}
+@media(min-width:768px){.hb-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;margin-inline:min(6.666667vw,96px)}.hb-grid>.hb-lead{grid-column:1/6}.hb-grid>.hb-art{grid-column:6/-1}}
